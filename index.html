@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#1C1C1C"><title>Рабочее время</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#1C1C1C;color:#fff;font:15px/1.3 Roboto,system-ui,sans-serif;height:100vh;overflow:hidden;color-scheme:dark}
+#app{display:flex;flex-direction:column;height:100vh;padding-top:env(safe-area-inset-top)}
+header{display:flex;align-items:center;gap:2px;padding:8px 6px}
+header button{background:none;border:0;color:#fff;padding:8px;border-radius:50%;display:flex}
+.sp{flex:1}.ttl{font-size:20px;margin-left:6px}.dia{color:#FFC800;padding:8px;display:flex}
+main{flex:1;overflow:auto;padding:0 10px 150px}
+.mn{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:20px;margin:4px 0 14px}
+.mn button,.tg button{background:none;border:0;color:#fff;padding:6px 14px;font:inherit}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.c{border-radius:18px;padding:16px 6px;text-align:center;color:#111;animation:f .3s}
+.c small{display:block;font-weight:600;font-size:16px}.c b{display:block;font-size:24px;margin-top:8px}
+.y{background:#FFC800}.p{background:#E0E0FF}
+.rc{background:#2f2f2f;border-radius:12px;border-left:8px solid #fff;border-right:8px solid #fff;padding:8px 8px;margin-bottom:10px;animation:f .3s}
+.rc>b{font-size:17px}.g{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;column-gap:14px;font-weight:600;font-size:13px;margin-top:4px;row-gap:3px}
+.g div{display:flex;justify-content:space-between;gap:4px}
+.em{text-align:center;color:#999;margin-top:60px}
+.sub{color:#aaa;margin:-6px 0 10px}
+@keyframes f{from{opacity:0;transform:translateY(8px)}}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#2f2f2f;padding-bottom:env(safe-area-inset-bottom);border-top:1px solid #444}
+nav button{flex:1;background:none;border:0;color:#ccc;padding:8px 2px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button.a{color:#FFC800}
+.fab{position:fixed;right:18px;bottom:calc(86px + env(safe-area-inset-bottom));width:66px;height:66px;border-radius:20px;border:0;background:#9FC5FF;color:#1a1a5e;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px #0008}
+.sh{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;z-index:5}.sh.o{display:flex}
+.sh>div{background:#262626;width:100%;max-height:90vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));animation:up .25s}
+@keyframes up{from{transform:translateY(100%)}}
+h3{margin:0 0 12px;font-size:19px}
+label{display:block;margin-top:10px;font-size:13px;color:#bbb}
+input,select,textarea{width:100%;background:#1C1C1C;border:1px solid #444;color:#fff;border-radius:10px;padding:11px;font:inherit;margin-top:4px}
+input[type=checkbox]{width:auto;margin:0 6px 0 0}
+.b{border:0;border-radius:12px;padding:13px;font:600 15px Roboto,sans-serif;background:#444;color:#fff;width:100%;margin-top:10px}.b.y{background:#FFC800;color:#111}.b.r{background:#c0392b}
+.row{display:flex;gap:10px}
+.kv div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #3a3a3a}.kv b{color:#FFC800}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.dh{text-align:center;color:#999;font-size:12px;padding:4px}
+.d{aspect-ratio:1;border-radius:10px;border:1px solid #333;background:#2a2a2a;color:#fff;font:600 14px Roboto,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0}
+.d small{font-size:9px;min-height:11px}.d.w{background:#FFC800;color:#111}.d.o{color:#ff8a80}.d.w.o{color:#7a1d1d}.d.t{outline:2px solid #9FC5FF}
+.tg{display:flex;justify-content:center;margin-bottom:12px}.tg button{border:1px solid #555;padding:8px 22px}.tg .a{background:#FFC800;color:#111}
+.mh{margin:14px 0 6px;color:#FFC800;font-weight:700}.res{background:#1C1C1C;border-radius:14px;padding:18px;text-align:center;font-size:30px;font-weight:700;color:#FFC800;margin-top:12px}
+#ts{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#eee;color:#111;padding:10px 16px;border-radius:20px;opacity:0;transition:.3s;z-index:9;pointer-events:none;max-width:90%;text-align:center}#ts.o{opacity:1}
+</style></head><body><div id="app"></div><div id="sh" class="sh" onclick="if(event.target==this)A.x()"></div><div id="ts"></div><script>
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0');
+const MN=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],
+MI=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'],
+MS=['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'],
+DW=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],DS=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+const IC={menu:'M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z',search:'M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z',more:'M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',gear:'M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z',l:'M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z',r:'M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z',calc:'M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM7 7h4v2H7zm0 4h4v2H7zm0 4h4v2H7zm6-8h4v2h-4zm0 4h4v2h-4zm0 4h4v2h-4z',list:'M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z',cal:'M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10z',clock:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z',plus:'M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z',clip:'M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z',dia:'M6 3h12l4 6-10 13L2 9z'};
+const ic=(n,s=26)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor"><path d="${IC[n]}"/></svg>`;
+let D=null;try{D=JSON.parse(localStorage.getItem('wt'))}catch(e){}
+D=D||{};D.recs=Array.isArray(D.recs)?D.recs:[];D.set=Object.assign({rate:20,ot:30,coef:1.5,norm:'08:00',cur:'сомони',h12:false,off:[0,6]},D.set||{});
+const save=()=>{try{localStorage.setItem('wt',JSON.stringify(D))}catch(e){toast('Не удалось сохранить данные')}};
+const hm=m=>{const s=m<0?'-':'';m=Math.abs(Math.round(m));return s+pad(Math.floor(m/60))+':'+pad(m%60)};
+const pm=s=>{const m=/^(\d{1,3}):(\d{2})$/.exec((s||'').trim());return m&&+m[2]<60?(+m[1])*60+ +m[2]:null};
+const money=v=>{const [a,b]=(Math.round(v*100)/100).toFixed(2).split('.');return a.replace(/\B(?=(\d{3})+$)/g,' ')+','+b+' '+D.set.cur};
+const iso=(y,m,d)=>`${y}-${pad(m+1)}-${pad(d)}`,now=new Date(),today=()=>{const n=new Date();return iso(n.getFullYear(),n.getMonth(),n.getDate())};
+const dl=s=>{const [y,m,d]=s.split('-');return `${+d} ${MN[m-1]} ${y} г.`};
+const wdOf=s=>{const [y,m,d]=s.split('-');return new Date(y,m-1,d).getDay()};
+const ck=s=>{const m=pm(s);if(m==null)return s;if(!D.set.h12)return s;const h=Math.floor(m/60)%24;return `${h%12||12}:${pad(m%60)} ${h<12?'утра':'вечера'}`};
+function calc(r){let w=pm(r.end)-pm(r.start);if(w<=0)w+=1440;w-=pm(r.brk)||0;if(w<0)w=0;
+const n=pm(r.norm);const nm=n==null?480:n,ex=pm(r.extra)||0,nor=Math.min(w,nm),ot=Math.max(0,w-nm)+ex;
+const rate=r.rate>0?+r.rate:D.set.rate,otr=(r.rate>0||!(D.set.ot>0))?rate*D.set.coef:D.set.ot;
+return{nor,ot,all:nor+ot,rest:pm(r.brk)||0,sum:(nor*rate+ot*otr)/60}}
+const tot=rs=>{const t={nor:0,ot:0,all:0,rest:0,sum:0,days:new Set(rs.map(r=>r.date)).size};rs.forEach(r=>{const c=calc(r);for(const k of['nor','ot','all','rest','sum'])t[k]+=c[k]});return t};
+const srt=a=>a.sort((x,y)=>y.date.localeCompare(x.date)||y.start.localeCompare(x.start));
+const mrecs=(y,m)=>srt(D.recs.filter(r=>r.date.startsWith(`${y}-${pad(m+1)}-`)));
+const offCount=(y,m)=>{let c=0;for(let d=1;d<=new Date(y,m+1,0).getDate();d++)if(D.set.off.includes(new Date(y,m,d).getDay()))c++;return c};
+const V={tab:'home',y:now.getFullYear(),m:now.getMonth(),cy:now.getFullYear(),cm:now.getMonth(),sr:0,q:'',sm:'m'};
+const card=r=>{const c=calc(r);return `<div class="rc" onclick="A.open('${r.id}')"><b>${dl(r.date)}</b><div class="g"><div><span>Норма часов:</span><span>${hm(c.nor)}</span></div><div><span>Дополнительные часы:</span><span>${hm(c.ot)}</span></div><div><span>Отдыхать:</span><span>${hm(c.rest)}</span></div><div></div><div><span>Все часы:</span><span>${hm(c.all)}</span></div><div><span>Общая сумма:</span><span>${money(c.sum)}</span></div></div></div>`};
+const navm=()=>`<div class="mn"><button onclick="A.mv(-1)">${ic('l')}</button><span>${MN[V.m]} ${V.y}</span><button onclick="A.mv(1)">${ic('r')}</button></div>`;
+const kv=(a)=>`<div class="kv">${a.map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>`;
+const PG={
+home(){const rs=mrecs(V.y,V.m),T=tot(rs);return navm()+`<div class="cards"><div class="c y"><small>Все часы</small><b>${hm(T.all)}</b></div><div class="c p"><small>Общая сумма</small><b>${money(T.sum)}</b></div></div>`+(rs.map(card).join('')||'<p class="em">Нет записей за этот месяц.<br>Нажмите «+», чтобы добавить рабочий день.</p>')},
+rec(){return `<input placeholder="Поиск по дате или комментарию" value="${V.q.replace(/"/g,'&quot;')}" oninput="A.q(this.value)" ${V.sr?'autofocus':''}><div id="lst">${lstAll()}</div>`},
+cal(){const y=V.cy,m=V.cm,off=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate(),by={};D.recs.forEach(r=>{if(r.date.startsWith(`${y}-${pad(m+1)}-`))(by[r.date]=by[r.date]||[]).push(r)});
+let c='';for(let i=0;i<off;i++)c+='<i></i>';
+for(let d=1;d<=dim;d++){const s=iso(y,m,d),rs=by[s]||[],h=tot(rs).all;c+=`<button class="d ${rs.length?'w':''} ${D.set.off.includes(new Date(y,m,d).getDay())?'o':''} ${s==today()?'t':''}" onclick="A.day('${s}')">${d}<small>${rs.length?hm(h):''}</small></button>`}
+const T=tot(mrecs(y,m));
+return `<div class="mn"><button onclick="A.cv(0,-1)">${ic('l')}</button><span>${y}</span><button onclick="A.cv(0,1)">${ic('r')}</button></div><div class="mn"><button onclick="A.cv(-1,0)">${ic('l')}</button><span>${MI[m]}</span><button onclick="A.cv(1,0)">${ic('r')}</button></div><button class="b" style="margin:0 0 12px" onclick="A.td()">Сегодня</button><div class="cg">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<div class="dh">${x}</div>`).join('')}${c}</div><p class="sub" style="margin-top:12px">Жёлтые — рабочие дни, красные цифры — выходные, рамка — сегодня. За месяц: ${hm(T.all)}, дней: ${T.days}</p>`},
+quick(){return `<label>Значение A (ЧЧ:ММ)<input id="qa" placeholder="08:30"></label><label>Значение B (ЧЧ:ММ)<input id="qb" placeholder="05:45"></label><label>Действие<select id="qo"><option value="add">A + B (сложение)</option><option value="sub">A − B (вычитание)</option><option value="diff">Разница между временем A и B (через полночь)</option><option value="addc">Прибавить B к времени суток A</option><option value="m2h">Минуты (A, число) → часы</option><option value="h2m">Часы (A, ЧЧ:ММ) → минуты</option></select></label><button class="b y" onclick="A.qc()">Посчитать</button><div class="res" id="qr">—</div><button class="b" onclick="A.cp($('#qr').textContent)">Копировать результат</button>`},
+stat(){const y=V.y,mo=V.sm=='m';let h=`<div class="tg"><button class="${mo?'a':''}" onclick="V.sm='m';render()">Месяц</button><button class="${mo?'':'a'}" onclick="V.sm='y';render()">Год</button></div>`;
+if(mo){const T=tot(mrecs(y,V.m));return h+navm()+kv([['Все отработанные часы',hm(T.all)],['Рабочих дней',T.days],['Выходных дней',offCount(y,V.m)],['Обычные часы',hm(T.nor)],['Дополнительные часы',hm(T.ot)],['Время отдыха',hm(T.rest)],['Общая сумма',money(T.sum)]])}
+const ms=[...Array(12)].map((_,i)=>tot(mrecs(y,i))),T=tot(D.recs.filter(r=>r.date.startsWith(y+'-'))),mx=Math.max(1,...ms.map(x=>x.all));
+const bars=ms.map((x,i)=>{const bh=x.all/mx*110;return `<rect x="${i*30+6}" y="${120-bh}" width="20" height="${bh}" rx="4" fill="#FFC800"/><text x="${i*30+16}" y="136" font-size="8" fill="#aaa" text-anchor="middle">${MS[i]}</text><text x="${i*30+16}" y="${115-bh}" font-size="7" fill="#fff" text-anchor="middle">${x.all?Math.round(x.all/60):''}</text>`}).join('');
+return h+`<div class="mn"><button onclick="V.y--;render()">${ic('l')}</button><span>${y} год</span><button onclick="V.y++;render()">${ic('r')}</button></div>`+kv([['Все отработанные часы',hm(T.all)],['Общий заработок',money(T.sum)],['Рабочих дней',T.days],['Дополнительные часы',hm(T.ot)]])+`<div class="mh">Часы по месяцам</div><svg viewBox="0 0 360 142" width="100%">${bars}</svg><div class="mh">По месяцам</div>`+kv(ms.map((x,i)=>[MI[i],`${hm(x.all)} · ${money(x.sum)}`]))},
+set(){const s=D.set;return `<label>Почасовая оплата<input type="number" step="any" value="${s.rate}" onchange="A.st('rate',this.value)"></label><label>Оплата дополнительного часа (0 — по коэффициенту)<input type="number" step="any" value="${s.ot}" onchange="A.st('ot',this.value)"></label><label>Коэффициент сверхурочных<input type="number" step="any" value="${s.coef}" onchange="A.st('coef',this.value)"></label><label>Норма рабочего времени в день<input type="time" value="${s.norm}" onchange="A.st('norm',this.value)"></label><label>Валюта<input value="${s.cur}" onchange="A.st('cur',this.value)"></label><label>Формат времени<select onchange="A.st('h12',this.value=='1')"><option value="0" ${s.h12?'':'selected'}>24 часа</option><option value="1" ${s.h12?'selected':''}>12 часов</option></select></label><label>Выходные дни (рабочий график)</label><div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">${[1,2,3,4,5,6,0].map(i=>`<label style="margin:0;color:#fff"><input type="checkbox" ${s.off.includes(i)?'checked':''} onchange="A.off(${i},this.checked)">${DS[i]}</label>`).join('')}</div><button class="b y" style="margin-top:20px" onclick="A.bk()">Резервная копия и восстановление</button><button class="b" onclick="A.csv()">Экспорт в CSV</button><button class="b r" onclick="A.wipe()">Удалить все данные</button>`}};
+function lstAll(){const q=V.q.trim().toLowerCase(),rs=srt(D.recs.filter(r=>!q||(dl(r.date)+' '+(r.note||'')).toLowerCase().includes(q)));if(!rs.length)return '<p class="em">Записей нет</p>';let h='',k='';rs.forEach(r=>{const g=r.date.slice(0,7);if(g!=k){k=g;const[y,m]=g.split('-'),T=tot(rs.filter(x=>x.date.startsWith(g)));h+=`<div class="mh">${MI[m-1]} ${y} · ${hm(T.all)} · ${money(T.sum)}</div>`}h+=card(r)});return h}
+function render(){const t=V.tab,main=['home','rec','cal','quick'].includes(t),T=[['home','calc','Калькулятор'],['rec','list','Сохранённые записи'],['cal','cal','Календарь'],['quick','clock','Быстрый калькулятор']];
+$('#app').innerHTML=`<header>${main?`<button onclick="A.menu()">${ic('menu')}</button><span class="dia">${ic('dia')}</span>`:`<button onclick="A.go('home')">${ic('l')}</button><b class="ttl">${t=='stat'?'Статистика':'Настройки'}</b>`}<span class="sp"></span>${main?`<button onclick="A.search()">${ic('search')}</button><button onclick="A.go('stat')">${ic('clip')}</button>`:''}${t!='set'?`<button onclick="A.go('set')">${ic('gear')}</button>`:''}<button onclick="A.more()">${ic('more')}</button></header><main>${PG[t]()}</main>${main?`<nav>${T.map(x=>`<button class="${x[0]==t?'a':''}" onclick="A.go('${x[0]}')">${ic(x[1])}${x[2]}</button>`).join('')}</nav>`:''}${(t=='home'||t=='rec')?`<button class="fab" onclick="A.form()">${ic('plus',34)}</button>`:''}`}
+function sheet(h){const s=$('#sh');s.innerHTML='<div>'+h+'</div>';s.classList.add('o')}
+let tt;function toast(m){const e=$('#ts');e.textContent=m;e.classList.add('o');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('o'),2500)}
+async function copy(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}toast('Скопировано')}
+async function share(t,n){try{const f=new File([t],n,{type:'text/plain'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name=='AbortError')return}copy(t)}
+const A={
+x(){$('#sh').classList.remove('o')},cp:copy,
+go(t){V.tab=t;V.sr=0;A.x();render()},
+mv(d){V.m+=d;if(V.m>11){V.m=0;V.y++}if(V.m<0){V.m=11;V.y--}render()},
+cv(dm,dy){V.cm+=dm;V.cy+=dy;if(V.cm>11){V.cm=0;V.cy++}if(V.cm<0){V.cm=11;V.cy--}render()},
+td(){V.cy=now.getFullYear();V.cm=now.getMonth();render();A.day(today())},
+search(){V.tab='rec';V.sr=1;render()},q(v){V.q=v;$('#lst').innerHTML=lstAll()},
+menu(){sheet(`<h3>Меню</h3>${[['home','Калькулятор'],['rec','Сохранённые записи'],['cal','Календарь'],['quick','Быстрый калькулятор'],['stat','Статистика за месяц и год'],['set','Настройки']].map(x=>`<button class="b" onclick="A.go('${x[0]}')">${x[1]}</button>`).join('')}<button class="b" onclick="A.bk()">Резервная копия</button>`)},
+more(){sheet(`<h3>Дополнительно</h3><button class="b" onclick="A.csv()">Экспорт в CSV</button><button class="b" onclick="A.bk()">Резервная копия</button><button class="b" onclick="V.y=now.getFullYear();V.m=now.getMonth();A.go('home')">Перейти к текущему месяцу</button>`)},
+day(ds){const rs=D.recs.filter(r=>r.date==ds),w=wdOf(ds);V.cy=+ds.slice(0,4);V.cm=+ds.slice(5,7)-1;sheet(`<h3>${dl(ds)}</h3><p class="sub">${DW[w]}${D.set.off.includes(w)?' · выходной':''}</p>${rs.map(card).join('')||'<p class="em" style="margin:20px">В этот день записей нет</p>'}<button class="b y" onclick="A.form(null,'${ds}')">Добавить рабочий день</button>`)},
+open(id){const r=D.recs.find(x=>x.id==id);if(!r)return;const c=calc(r);sheet(`<h3>${dl(r.date)}</h3>`+kv([['Начало',ck(r.start)],['Окончание',ck(r.end)],['Перерыв',r.brk],['Норма часов',hm(c.nor)],['Дополнительные часы',hm(c.ot)],['Все часы',hm(c.all)],['Отдыхать',hm(c.rest)],['Ставка',r.rate>0?r.rate+' '+D.set.cur:'по умолчанию'],['Общая сумма',money(c.sum)]])+(r.note?`<p class="sub" style="margin-top:10px">Комментарий: ${r.note.replace(/</g,'&lt;')}</p>`:'')+`<div class="row"><button class="b y" onclick="A.form('${id}')">Изменить</button><button class="b r" onclick="A.del('${id}')">Удалить</button></div><button class="b" onclick="A.x()">Закрыть</button>`)},
+del(id){if(!confirm('Удалить эту запись?'))return;D.recs=D.recs.filter(r=>r.id!=id);save();A.x();render();toast('Запись удалена')},
+form(id,date){const r=id?D.recs.find(x=>x.id==id):{date:date||today(),start:'09:00',end:'17:00',brk:'00:00',norm:D.set.norm,rate:'',extra:'00:00',note:''};
+const f=(k,l,t='time',x='')=>`<label>${l}<input id="f_${k}" type="${t}" value="${String(r[k]??'').replace(/"/g,'&quot;')}" ${x}></label>`;
+sheet(`<h3>${id?'Изменить запись':'Новый рабочий день'}</h3>${f('date','Дата работы','date')}<div class="row"><div style="flex:1">${f('start','Начало работы')}</div><div style="flex:1">${f('end','Окончание работы')}</div></div><div class="row"><div style="flex:1">${f('brk','Перерыв')}</div><div style="flex:1">${f('norm','Норма часов')}</div></div><div class="row"><div style="flex:1">${f('rate','Ставка в час','number','step="any" placeholder="'+D.set.rate+'"')}</div><div style="flex:1">${f('extra','Дополнительные часы')}</div></div>${f('note','Комментарий (необязательно)','text')}<div class="row"><button class="b" onclick="A.x()">Отмена</button><button class="b y" onclick="A.sv('${id||''}')">Сохранить</button></div>`)},
+sv(id){const g=k=>$('#f_'+k).value,r={id:id||Date.now().toString(36)+Math.random().toString(36).slice(2,5),date:g('date'),start:g('start'),end:g('end'),brk:g('brk')||'00:00',norm:g('norm')||D.set.norm,rate:parseFloat(g('rate').replace(',','.'))||'',extra:g('extra')||'00:00',note:g('note').trim()};
+if(!r.date)return toast('Укажите дату');if(pm(r.start)==null||pm(r.end)==null)return toast('Укажите время начала и окончания');if(r.start==r.end)return toast('Начало и окончание не должны совпадать');
+const w=(pm(r.end)-pm(r.start)+1440)%1440;if((pm(r.brk)||0)>w)return toast('Перерыв больше рабочего времени');
+if(id)D.recs=D.recs.map(x=>x.id==id?r:x);else D.recs.push(r);save();V.y=+r.date.slice(0,4);V.m=+r.date.slice(5,7)-1;A.x();render();toast('Сохранено')},
+st(k,v){if(k=='cur')v=v.trim()||'сомони';else if(['rate','ot','coef'].includes(k)){v=parseFloat(String(v).replace(',','.'));if(!(v>=0))return toast('Введите число')}D.set[k]=v;save();toast('Настройки сохранены')},
+off(i,on){const s=new Set(D.set.off);on?s.add(i):s.delete(i);D.set.off=[...s];save()},
+qc(){const a=$('#qa').value.trim(),b=$('#qb').value.trim(),o=$('#qo').value,pa=pm(a),pb=pm(b);let r;
+if(o=='m2h'){const n=parseInt(a);if(!(n>=0))return toast('Введите число минут в поле A');r=hm(n)}
+else if(o=='h2m'){if(pa==null)return toast('Введите время ЧЧ:ММ в поле A');r=pa+' мин'}
+else{if(pa==null||pb==null)return toast('Введите оба значения в формате ЧЧ:ММ');
+r=o=='add'?hm(pa+pb):o=='sub'?hm(pa-pb):o=='diff'?hm((pb-pa+1440)%1440):pad(Math.floor((pa+pb)/60)%24)+':'+pad((pa+pb)%60)+((pa+pb)>=1440?' (+1 день)':'')}
+$('#qr').textContent=r},
+csv(){const h='Дата;Начало;Окончание;Перерыв;Норма;Доп. часы;Все часы;Сумма;Комментарий',l=srt([...D.recs]).map(r=>{const c=calc(r);return [r.date,r.start,r.end,r.brk,hm(c.nor),hm(c.ot),hm(c.all),c.sum.toFixed(2).replace('.',','),(r.note||'').replace(/;/g,',')].join(';')});
+const t='\ufeff'+[h,...l].join('\n');sheet(`<h3>Экспорт в CSV</h3><textarea id="bt" rows="8" readonly>${t.replace(/</g,'&lt;')}</textarea><button class="b y" onclick="A.cp($('#bt').value)">Копировать</button><button class="b" onclick="share($('#bt').value,'zapisi.csv')">Отправить файлом</button>`)},
+bk(){sheet(`<h3>Резервная копия</h3><p class="sub">Сохраните текст в надёжное место (отправьте файлом себе). Для восстановления вставьте текст копии или выберите файл.</p><textarea id="bt" rows="7">${JSON.stringify(D).replace(/</g,'&lt;')}</textarea><button class="b y" onclick="A.cp($('#bt').value)">Копировать</button><button class="b" onclick="share($('#bt').value,'worktime-backup.json')">Отправить файлом</button><label>Выбрать файл копии<input type="file" accept=".json,.txt,application/json,text/plain" onchange="A.rf(this.files[0])"></label><button class="b r" onclick="A.rs()">Восстановить из поля выше</button>`)},
+async rf(f){if(f)$('#bt').value=await f.text()},
+rs(){try{const d=JSON.parse($('#bt').value);if(!d||!Array.isArray(d.recs))throw 0;if(!confirm('Заменить текущие данные данными из копии?'))return;D=d;D.set=Object.assign({rate:20,ot:30,coef:1.5,norm:'08:00',cur:'сомони',h12:false,off:[0,6]},d.set||{});save();A.x();render();toast('Данные восстановлены')}catch(e){toast('Неверные данные резервной копии')}},
+wipe(){if(confirm('Удалить ВСЕ записи? Это нельзя отменить.')){D.recs=[];save();render();toast('Данные удалены')}}};
+render();
+</script></body></html>
